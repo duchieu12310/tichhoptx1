@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema 
+    targetNamespace="http://tempuri.org/dangky.xsd"
+    elementFormDefault="qualified"
+    xmlns="http://tempuri.org/dangky.xsd"
+    xmlns:mstns="http://tempuri.org/dangky.xsd"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+>
+	<xs:simpleType name="lydotype">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="P"/>
+			<xs:enumeration value="Q"/>
+			<xs:enumeration value="TS"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="trangthaitype">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="cho phe duyet"/>
+			<xs:enumeration value=" phe duyet"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name ="manhanvientype">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="HN[0-9]{3}"></xs:pattern>
+			<xs:length value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="nhanvientype">
+		<xs:sequence>
+			<xs:element name="lydo" type="lydotype"></xs:element>
+			<xs:element name="donvi" type="xs:decimal"></xs:element>
+			<xs:element name="trangthai" type="trangthaitype"></xs:element>
+		</xs:sequence>
+		<xs:attribute name="manv" type="manhanvientype" use="required">
+
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name ="ngaylamviectype">
+		<xs:sequence>
+			<xs:element name ="nhanvien" type="nhanvientype" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name ="ngay" type="xs:date"></xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="dangkynghitype">
+		<xs:sequence>
+			<xs:element name="ngaylamviec" type="ngaylamviectype" maxOccurs="31"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="dangkynghi" type="dangkynghitype">
+		<xs:unique name="unipue_manv">
+			<xs:selector xpath=".//mstns:nhanvien"/>
+			<xs:field xpath="@manv"/>
+		</xs:unique>
+	</xs:element>
+	
+</xs:schema>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="bn"
+    targetNamespace="http://tempuri.org/bn.xsd"
+    elementFormDefault="qualified"
+    xmlns="http://tempuri.org/bn.xsd"
+    xmlns:mstns="http://tempuri.org/bn.xsd"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+>
+	<xs:simpleType name="tenkhoatype">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Ngoai"></xs:enumeration>
+			<xs:enumeration value="Noi"></xs:enumeration>
+			<xs:enumeration value="Cap cuu"></xs:enumeration>
+
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name ="gioitinhtype">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Nam"/>
+			<xs:enumeration value="Nu"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ngaydieutritype">
+		<xs:restriction base="xs:int">
+			<xs:minInclusive value="1"></xs:minInclusive>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name ="hotentype">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Za-zÀ-ỹ]+( [A-Za-zÀ-ỹ]+)*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="benhnhantype">
+		<xs:sequence>
+			<xs:element name="hoten" type="hotentype"/>
+			<xs:element name="gioitinh" type="gioitinhtype"/>
+			<xs:element name="ngaynhapvien" type="xs:date"/>
+			<xs:element name="ngaydieutri" type="ngaydieutritype"/>
+		</xs:sequence>
+		<xs:attribute name="masobn" type="xs:string" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="khoatype">
+		<xs:sequence>
+			<xs:element name="tenkhoa" type="tenkhoatype"/>
+			<xs:element name="phong" type="xs:int"/>
+			<xs:element name="benhnhan" type="benhnhantype" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="bvdktype">
+		<xs:sequence>
+			<xs:element name="khoa" type="khoatype"  maxOccurs="unbounded"></xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="bvdk" type="bvdktype">
+		<xs:unique name="unique_mabn">
+			<xs:selector xpath=".//mstns:benhnhan"/>
+			<xs:field xpath="@masobn"/>
+		</xs:unique>
+	</xs:element>
+</xs:schema>

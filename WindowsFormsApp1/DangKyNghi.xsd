@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://tempuri.org/dangkynghi.xsd"
+           xmlns="http://tempuri.org/dangkynghi.xsd"
+           xmlns:tns="http://tempuri.org/dangkynghi.xsd"
+           elementFormDefault="qualified">
+
+	<xs:simpleType name="lydoType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="P"/>
+			<xs:enumeration value="Q"/>
+			<xs:enumeration value="TS"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="trangthaiType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Chờ phê duyệt"/>
+			<xs:enumeration value="Đã phê duyệt"/>
+			<xs:enumeration value="Không được phê duyệt"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="manvType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="HN[0-9]{3}"/>
+			<xs:length value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="nhanvienType">
+		<xs:sequence>
+			<xs:element name="lydo" type="lydoType"/>
+			<xs:element name="donvi" type="xs:decimal"/>
+			<xs:element name="trangthai" type="trangthaiType"/>
+		</xs:sequence>
+		<xs:attribute name="manv" type="manvType" use="required"/>
+	</xs:complexType>
+
+	<xs:complexType name="ngaylamviecType">
+		<xs:sequence>
+			<xs:element name="nhanvien" type="nhanvienType" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="ngay" type="xs:date" use="required"/>
+	</xs:complexType>
+
+	<xs:complexType name="dangkynghiType">
+		<xs:sequence>
+			<xs:element name="ngaylamviec" type="ngaylamviecType" maxOccurs="31"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:element name="dangkynghi" type="dangkynghiType">
+		<xs:unique name="uniqueManvGlobal">
+	
+			<xs:selector xpath=".//tns:nhanvien"/>
+			<xs:field xpath="@manv"/>
+		</xs:unique>
+	</xs:element>
+
+</xs:schema>

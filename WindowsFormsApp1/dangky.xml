@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml-stylesheet type="text/xsl" href="dangky.xslt"?>
+<dangkynghi xmlns="http://tempuri.org/dangky.xsd">
+	<ngaylamviec ngay="2023-10-23">
+		<nhanvien manv="HN001">
+			<lydo>P</lydo>
+			<donvi>0.5</donvi>
+			<trangthai>cho phe duyet</trangthai>
+		</nhanvien>
+
+		<nhanvien manv="HN002">
+			<lydo>Q</lydo>
+			<donvi>1</donvi>
+			<trangthai> phe duyet</trangthai>
+		</nhanvien>
+
+		<nhanvien manv="HN003">
+			<lydo>TS</lydo>
+			<donvi>0.5</donvi>
+			<trangthai>cho phe duyet</trangthai>
+		</nhanvien>
+
+	</ngaylamviec>
+
+
+	<ngaylamviec ngay="2023-10-24">
+		<nhanvien manv="HN004">
+			<lydo>P</lydo>
+			<donvi>1</donvi>
+			<trangthai>cho phe duyet</trangthai>
+		</nhanvien>
+
+		<nhanvien manv="HN005">
+			<lydo>Q</lydo>
+			<donvi>0.5</donvi>
+			<trangthai>cho phe duyet</trangthai>
+		</nhanvien>
+
+		<nhanvien manv="HN006">
+			<lydo>TS</lydo>
+			<donvi>1</donvi>
+			<trangthai>cho phe duyet</trangthai>
+		</nhanvien>
+	</ngaylamviec>
+</dangkynghi>

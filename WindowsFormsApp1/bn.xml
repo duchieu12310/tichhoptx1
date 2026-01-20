@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml-stylesheet type="text/xsl" href="bn.xslt"?>
+<bvdk xmlns="http://tempuri.org/bn.xsd">
+	<khoa>
+		<tenkhoa>Noi</tenkhoa>
+		<phong>101</phong>
+
+		<benhnhan masobn="1">
+			<hoten>Nguyen Van A</hoten>
+			<gioitinh>Nam</gioitinh>
+			<ngaynhapvien>2025-01-10</ngaynhapvien>
+			<ngaydieutri>5</ngaydieutri>
+		</benhnhan>
+
+		<benhnhan masobn="2">
+			<hoten>Tran Thi B</hoten>
+			<gioitinh>Nu</gioitinh>
+			<ngaynhapvien>2025-01-12</ngaynhapvien>
+			<ngaydieutri>10</ngaydieutri>
+		</benhnhan>
+	</khoa>
+
+	<khoa>
+		<tenkhoa>Ngoai</tenkhoa>
+		<phong>202</phong>
+
+		<benhnhan masobn="3">
+			<hoten>Le Van C</hoten>
+			<gioitinh>Nam</gioitinh>
+			<ngaynhapvien>2025-02-01</ngaynhapvien>
+			<ngaydieutri>7</ngaydieutri>
+		</benhnhan>
+	</khoa>
+</bvdk>
